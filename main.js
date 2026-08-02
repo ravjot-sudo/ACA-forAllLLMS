@@ -84,6 +84,60 @@
     });
   });
 
+  /* deck: kokonut card-stack → card-flip -------------------------------- */
+  (() => {
+    const deck = document.getElementById('deck');
+    const cards = document.getElementById('deckCards');
+    const toggle = document.getElementById('deckToggle');
+    if (!deck || !cards || !toggle) return;
+
+    const items = [...cards.querySelectorAll('.flip')];
+    const label = toggle.querySelector('.deck__toggle-txt');
+    const hint = deck.querySelector('.deck__hint');
+    const narrow = () => matchMedia('(max-width: 660px)').matches;
+
+    // stacked geometry: 10px across, 2px down, 1.5deg per card, z descending
+    items.forEach((el, i) => {
+      el.style.setProperty('--dx', `${i * 10}px`);
+      el.style.setProperty('--dy', `${i * 2}px`);
+      el.style.setProperty('--rot', `${i * 1.5}deg`);
+      el.style.zIndex = String(items.length - i);
+      el.style.setProperty('--k', String(i));           // 40ms stagger, back to front
+    });
+
+    const apply = (fanned) => {
+      cards.dataset.state = fanned ? 'fanned' : 'stacked';
+      deck.dataset.state = cards.dataset.state;
+      toggle.setAttribute('aria-expanded', String(fanned));
+      if (label) label.textContent = fanned ? 'Restack' : 'Fan out';
+      if (hint) hint.textContent = fanned ? 'hover a card' : '6 cards';
+      items.forEach((el, i) => {
+        el.setAttribute('tabindex', fanned ? '0' : '-1');
+        el.setAttribute('aria-hidden', fanned ? 'false' : String(i !== 0));
+        // fanning back to front reads as a deal; restacking reverses it
+        el.style.setProperty('--k', String(fanned ? i : items.length - 1 - i));
+      });
+    };
+
+    let fanned = narrow();     // no room to stack on a phone — start dealt
+    apply(fanned);
+
+    const flip = () => { fanned = !fanned; apply(fanned); };
+    toggle.addEventListener('click', flip);
+    // the pile itself is the affordance, same as the source component
+    cards.addEventListener('click', (e) => {
+      if (cards.dataset.state === 'stacked' && !e.target.closest('a')) flip();
+    });
+
+    let wasNarrow = narrow();
+    addEventListener('resize', () => {
+      const now = narrow();
+      if (now === wasNarrow) return;
+      wasNarrow = now;
+      if (now && !fanned) { fanned = true; apply(true); }
+    }, { passive: true });
+  })();
+
   /* install tabs -------------------------------------------------------- */
   document.querySelectorAll('[data-tabs]').forEach(group => {
     const tabs = [...group.querySelectorAll('[data-tab]')];

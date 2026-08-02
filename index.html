@@ -44,6 +44,7 @@
 <!-- ───────────────────────── hero ───────────────────────── -->
 <section class="hero" id="top">
   <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__canvas" id="hero3d" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow reveal">Runs in the cloud · laptop closed · resumes itself</p>
 
@@ -145,12 +146,20 @@
     <header class="sec__head reveal">
       <span class="kicker">Features</span>
       <h2>Built for work you are not watching.</h2>
-      <p>Hover any card.</p>
+      <p>Six of them, stacked. Fan the deck out, then hover any card for the evidence.</p>
     </header>
 
-    <div class="cards">
+    <div class="deck" id="deck" data-state="stacked">
+      <button class="deck__toggle" type="button" id="deckToggle" aria-expanded="false" aria-controls="deckCards">
+        <span class="deck__toggle-txt">Fan out</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+      </button>
+      <p class="deck__hint" aria-hidden="true">6 cards</p>
+    </div>
 
-      <article class="flip reveal" tabindex="0">
+    <div class="cards reveal" id="deckCards">
+
+      <article class="flip" tabindex="0">
         <div class="flip__inner">
           <div class="flip__face flip__front">
             <span class="flip__pulse" aria-hidden="true"></span>
@@ -170,7 +179,7 @@
         </div>
       </article>
 
-      <article class="flip reveal" tabindex="0">
+      <article class="flip" tabindex="0">
         <div class="flip__inner">
           <div class="flip__face flip__front">
             <span class="flip__pulse" aria-hidden="true"></span>
@@ -190,7 +199,7 @@
         </div>
       </article>
 
-      <article class="flip reveal" tabindex="0">
+      <article class="flip" tabindex="0">
         <div class="flip__inner">
           <div class="flip__face flip__front">
             <span class="flip__pulse" aria-hidden="true"></span>
@@ -210,7 +219,7 @@
         </div>
       </article>
 
-      <article class="flip reveal" tabindex="0">
+      <article class="flip" tabindex="0">
         <div class="flip__inner">
           <div class="flip__face flip__front">
             <span class="flip__pulse" aria-hidden="true"></span>
@@ -230,7 +239,7 @@
         </div>
       </article>
 
-      <article class="flip reveal" tabindex="0">
+      <article class="flip" tabindex="0">
         <div class="flip__inner">
           <div class="flip__face flip__front">
             <span class="flip__pulse" aria-hidden="true"></span>
@@ -250,7 +259,7 @@
         </div>
       </article>
 
-      <article class="flip reveal" tabindex="0">
+      <article class="flip" tabindex="0">
         <div class="flip__inner">
           <div class="flip__face flip__front">
             <span class="flip__pulse" aria-hidden="true"></span>
@@ -433,5 +442,6 @@ verification gate — run it before touching anything else.</code></pre>
 </footer>
 
 <script src="main.js"></script>
+<script type="module" src="hero3d.js"></script>
 </body>
 </html>
