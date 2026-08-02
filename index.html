@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACA — Auto-Continue Agent for all LLMs</title>
+<meta name="description" content="Your agent hits the token limit and stops. ACA picks the work back up the moment the window resets — in the cloud, while your laptop is closed.">
+<meta property="og:title" content="ACA — Auto-Continue Agent for all LLMs">
+<meta property="og:description" content="Work that resumes itself when the token window resets. Runs in the cloud. Laptop closed.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#9856;</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="ACA home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">ACA<span class="brand__dim">/forAllLLMs</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#models">Models</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Toggle colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5Z"/></svg>
+      </button>
+      <a class="btn btn--ghost" href="https://github.com/ravjot-sudo/ACA-forAllLLMS" rel="noopener">GitHub</a>
+      <a class="btn btn--solid" href="#install">Connect</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ───────────────────────── hero ───────────────────────── -->
+<section class="hero" id="top">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">Runs in the cloud · laptop closed · resumes itself</p>
+
+    <h1 class="hero__title">
+      <span class="line"><span class="word">Your</span> <span class="word">agent</span> <span class="word">stops</span> <span class="word">at</span> <span class="word">the</span> <span class="word">limit.</span></span>
+      <span class="line line--accent"><span class="word">ACA</span> <span class="word">picks</span> <span class="word">it</span> <span class="word">back</span> <span class="word">up.</span></span>
+    </h1>
+
+    <p class="hero__sub reveal">
+      A long task dies the moment your token window runs out — and nothing moves until you sit
+      back down. ACA keeps the task in a state file, wakes on a schedule, and continues from
+      exactly where the last run died. No daemon. No machine left running.
+    </p>
+
+    <div class="cmd reveal" data-copy>
+      <code id="installCmd">npx aca init --provider claude</code>
+      <button class="cmd__btn" type="button" data-copy-btn aria-label="Copy install command">
+        <svg viewBox="0 0 24 24" class="i-copy" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span data-copy-label>Copy</span>
+      </button>
+    </div>
+
+    <div class="hero__cta reveal">
+      <a class="btn btn--solid btn--lg" href="#install">Connect it to your agent</a>
+      <a class="btn btn--ghost btn--lg" href="#how">See how it resumes</a>
+    </div>
+
+    <dl class="stats reveal">
+      <div><dt>Wakes</dt><dd data-count="60">60</dd><span>min cadence</span></div>
+      <div><dt>Memory</dt><dd>1</dd><span>state file</span></div>
+      <div><dt>Machine</dt><dd>0</dd><span>kept awake</span></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ───────────────────────── the gap ───────────────────────── -->
+<section class="band" id="problem">
+  <div class="wrap">
+    <div class="band__row">
+      <div class="band__col reveal">
+        <span class="tag tag--bad">Without ACA</span>
+        <ol class="tl tl--bad">
+          <li><b>02:14</b> Agent burns the last of the window mid-task.</li>
+          <li><b>02:15</b> Run dies. Context gone. Branch half-finished.</li>
+          <li><b>07:00</b> Window reset four hours ago. Nothing happened.</li>
+          <li><b>09:30</b> You sit down and re-explain the whole task.</li>
+        </ol>
+      </div>
+      <div class="band__col reveal">
+        <span class="tag tag--good">With ACA</span>
+        <ol class="tl tl--good">
+          <li><b>02:14</b> Agent burns the last of the window mid-task.</li>
+          <li><b>02:15</b> Run dies — <i>state file already committed.</i></li>
+          <li><b>03:00</b> Next wake. Window still dry. Exits in one step.</li>
+          <li><b>07:00</b> Window resets. Next wake continues the task.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="band__note reveal">
+      There is no rate-limit detection anywhere in ACA. A dead run <em>is</em> the retry —
+      the next scheduled wake reads the state file and carries on. Fewer moving parts, nothing to debug at 3am.
+    </p>
+  </div>
+</section>
+
+<!-- ───────────────────────── how ───────────────────────── -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="kicker">How it works</span>
+      <h2>Four steps, one of which is “die”.</h2>
+      <p>Every wake is a cold session with no memory of the last one. The state file is the only thing that carries across — which is exactly why a crash costs nothing.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step reveal"><span class="step__n">01</span>
+        <h3>Wake</h3>
+        <p>A scheduled cloud session spins up on its own. Your machine is not involved and does not need to be on.</p>
+      </li>
+      <li class="step reveal"><span class="step__n">02</span>
+        <h3>Read</h3>
+        <p>It reads <code>STATE.md</code> — goal, task list, blockers, and a handoff note written for a stranger. If the goal is unset it exits immediately and costs you nothing.</p>
+      </li>
+      <li class="step reveal"><span class="step__n">03</span>
+        <h3>Do exactly one thing</h3>
+        <p>One task. Verified. Never two. Small units mean a run that dies halfway loses minutes, not hours.</p>
+      </li>
+      <li class="step reveal"><span class="step__n">04</span>
+        <h3>Commit and die</h3>
+        <p>State goes back to the branch, a PR opens for review, the session ends. Next wake starts clean and continues.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────────────────────── features (flip cards) ───────────────────────── -->
+<section class="sec sec--alt" id="features">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="kicker">Features</span>
+      <h2>Built for work you are not watching.</h2>
+      <p>Hover any card.</p>
+    </header>
+
+    <div class="cards">
+
+      <article class="flip reveal" tabindex="0">
+        <div class="flip__inner">
+          <div class="flip__face flip__front">
+            <span class="flip__pulse" aria-hidden="true"></span>
+            <h3>Survives the limit</h3>
+            <p>Quota death is the resume path.</p>
+            <span class="flip__hint" aria-hidden="true">↻</span>
+          </div>
+          <div class="flip__face flip__back">
+            <h3>Survives the limit</h3>
+            <ul class="feat">
+              <li>No rate-limit detection code</li>
+              <li>No sleeping process</li>
+              <li>Failed run = free retry</li>
+            </ul>
+            <a class="btn btn--solid btn--sm" href="#install">Set it up</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip reveal" tabindex="0">
+        <div class="flip__inner">
+          <div class="flip__face flip__front">
+            <span class="flip__pulse" aria-hidden="true"></span>
+            <h3>Laptop closed</h3>
+            <p>Nothing runs on your hardware.</p>
+            <span class="flip__hint" aria-hidden="true">↻</span>
+          </div>
+          <div class="flip__face flip__back">
+            <h3>Laptop closed</h3>
+            <ul class="feat">
+              <li>Cloud sessions, not local cron</li>
+              <li>Isolated checkout per run</li>
+              <li>Works while you sleep or travel</li>
+            </ul>
+            <a class="btn btn--solid btn--sm" href="#install">Set it up</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip reveal" tabindex="0">
+        <div class="flip__inner">
+          <div class="flip__face flip__front">
+            <span class="flip__pulse" aria-hidden="true"></span>
+            <h3>Nothing ships unread</h3>
+            <p>It opens PRs. It never merges them.</p>
+            <span class="flip__hint" aria-hidden="true">↻</span>
+          </div>
+          <div class="flip__face flip__back">
+            <h3>Nothing ships unread</h3>
+            <ul class="feat">
+              <li><code>main</code> is read-only to the agent</li>
+              <li>All work lands on its own branch</li>
+              <li>You merge, or you don't</li>
+            </ul>
+            <a class="btn btn--solid btn--sm" href="#install">Set it up</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip reveal" tabindex="0">
+        <div class="flip__inner">
+          <div class="flip__face flip__front">
+            <span class="flip__pulse" aria-hidden="true"></span>
+            <h3>Stops when unsure</h3>
+            <p>A blocker halts it. It will not guess.</p>
+            <span class="flip__hint" aria-hidden="true">↻</span>
+          </div>
+          <div class="flip__face flip__back">
+            <h3>Stops when unsure</h3>
+            <ul class="feat">
+              <li>Two failed verifications → halt</li>
+              <li>Writes the reason, waits for a human</li>
+              <li>Never invents work to look busy</li>
+            </ul>
+            <a class="btn btn--solid btn--sm" href="#install">Set it up</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip reveal" tabindex="0">
+        <div class="flip__inner">
+          <div class="flip__face flip__front">
+            <span class="flip__pulse" aria-hidden="true"></span>
+            <h3>Readable memory</h3>
+            <p>One markdown file. Not a database.</p>
+            <span class="flip__hint" aria-hidden="true">↻</span>
+          </div>
+          <div class="flip__face flip__back">
+            <h3>Readable memory</h3>
+            <ul class="feat">
+              <li>Edit the goal in your browser</li>
+              <li>Full audit log in git history</li>
+              <li>Steer it without touching a config</li>
+            </ul>
+            <a class="btn btn--solid btn--sm" href="#install">Set it up</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip reveal" tabindex="0">
+        <div class="flip__inner">
+          <div class="flip__face flip__front">
+            <span class="flip__pulse" aria-hidden="true"></span>
+            <h3>Provider agnostic</h3>
+            <p>The loop does not care who serves it.</p>
+            <span class="flip__hint" aria-hidden="true">↻</span>
+          </div>
+          <div class="flip__face flip__back">
+            <h3>Provider agnostic</h3>
+            <ul class="feat">
+              <li>One adapter per provider</li>
+              <li>Swap models without touching state</li>
+              <li>Bring your own subscription</li>
+            </ul>
+            <a class="btn btn--solid btn--sm" href="#models">See models</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── models ───────────────────────── -->
+<section class="sec" id="models">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="kicker">For all LLMs</span>
+      <h2>Any provider with a rolling window.</h2>
+      <p>ACA is a scheduler and a state file. It talks to whatever you already pay for.</p>
+    </header>
+
+    <div class="marquee reveal" aria-label="Supported providers">
+      <div class="marquee__track">
+        <span>Claude</span><span>GPT</span><span>Gemini</span><span>Llama</span><span>Mistral</span><span>Grok</span><span>DeepSeek</span><span>Qwen</span><span>Command R</span>
+        <span aria-hidden="true">Claude</span><span aria-hidden="true">GPT</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">Llama</span><span aria-hidden="true">Mistral</span><span aria-hidden="true">Grok</span><span aria-hidden="true">DeepSeek</span><span aria-hidden="true">Qwen</span><span aria-hidden="true">Command R</span>
+      </div>
+    </div>
+
+    <div class="note reveal">
+      <strong>Status, stated plainly.</strong> The Claude adapter is the one running in production today.
+      The rest are adapter stubs with the same interface — the scheduler, state file and PR flow are
+      already provider-neutral, but each provider still needs its own auth and runner wired up.
+      Contributions welcome; don't assume a checkmark you can't see in the repo.
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── install ───────────────────────── -->
+<section class="sec sec--alt" id="install">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="kicker">Connect</span>
+      <h2>Three minutes, one file to edit.</h2>
+    </header>
+
+    <div class="tabs reveal" data-tabs>
+      <div class="tabs__bar" role="tablist" aria-label="Install method">
+        <button role="tab" aria-selected="true"  data-tab="cli">CLI</button>
+        <button role="tab" aria-selected="false" data-tab="tpl">Template repo</button>
+        <button role="tab" aria-selected="false" data-tab="man">Manual</button>
+      </div>
+
+      <div class="tabs__panel" data-panel="cli">
+        <pre><code><span class="c"># 1 — scaffold the state file and routine config</span>
+npx aca init --provider claude
+
+<span class="c"># 2 — say what you actually want done</span>
+$EDITOR STATE.md
+
+<span class="c"># 3 — hand it the schedule</span>
+npx aca connect --every 1h</code></pre>
+        <p class="tabs__note">Writes <code>STATE.md</code> and <code>ROUTINE_PROMPT.md</code> into the repo, then registers the wake schedule. Nothing runs locally after this.</p>
+      </div>
+
+      <div class="tabs__panel" data-panel="tpl" hidden>
+        <pre><code><span class="c"># fork the harness, keep your own history</span>
+gh repo create my-agent \
+  --template ravjot-sudo/ACA-forAllLLMS \
+  --private --clone
+
+cd my-agent && $EDITOR STATE.md</code></pre>
+        <p class="tabs__note">Best if you want the whole harness in your own repo from day one. Set <code>GOAL</code>, push, done.</p>
+      </div>
+
+      <div class="tabs__panel" data-panel="man" hidden>
+        <pre><code><span class="c"># copy two files into any existing repo</span>
+curl -O https://raw.githubusercontent.com/ravjot-sudo/ACA-forAllLLMS/main/STATE.md
+curl -O https://raw.githubusercontent.com/ravjot-sudo/ACA-forAllLLMS/main/ROUTINE_PROMPT.md
+
+<span class="c"># then point any scheduler at ROUTINE_PROMPT.md</span></code></pre>
+        <p class="tabs__note">ACA is two markdown files and a cron entry. If you'd rather wire it yourself, this is the whole product.</p>
+      </div>
+    </div>
+
+    <div class="statefile reveal">
+      <div class="statefile__head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><em>STATE.md</em></div>
+      <pre><code><span class="h">## GOAL</span>
+Port the billing module to the new pricing API.
+
+<span class="h">## TASKS</span>
+- [x] Map old fields to new schema
+- [ ] Migrate the invoice writer
+- [ ] Backfill script + dry run
+
+<span class="h">## BLOCKERS</span>
+none
+
+<span class="h">## NOTES FOR NEXT RUN</span>
+Invoice writer half-done. `tests/invoice_spec` is the
+verification gate — run it before touching anything else.</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── faq ───────────────────────── -->
+<section class="sec" id="faq">
+  <div class="wrap wrap--narrow">
+    <header class="sec__head reveal">
+      <span class="kicker">FAQ</span>
+      <h2>The awkward questions first.</h2>
+    </header>
+
+    <div class="acc">
+      <details class="reveal" open>
+        <summary>Does this save me money?</summary>
+        <p>No — and anyone telling you otherwise is selling something. Waking on a schedule costs
+        <em>more</em> tokens than doing the same work in one sitting, because every wake re-reads context
+        from cold. What you buy is wall-clock progress while you're asleep or away. If your constraint
+        is budget, ACA is the wrong tool. If your constraint is calendar time, it's the right one.</p>
+      </details>
+      <details class="reveal">
+        <summary>What stops it going rogue overnight?</summary>
+        <p><code>main</code> is read-only to the agent, it can never merge its own pull request, and two
+        failed verifications halt it with a written reason instead of a workaround. An empty task list
+        makes it stop rather than invent work.</p>
+      </details>
+      <details class="reveal">
+        <summary>Why one task per wake?</summary>
+        <p>Because the run can die at any moment. A wake that does one small verified thing loses minutes
+        when it's killed. A wake that tries to do everything loses the whole night.</p>
+      </details>
+      <details class="reveal">
+        <summary>What happens if I edit the state file while it's running?</summary>
+        <p>The agent rebases before pushing and takes your version of the goal and task list over its own.
+        You are always the authority on <em>what</em>; it's only the authority on <em>how far it got</em>.</p>
+      </details>
+      <details class="reveal">
+        <summary>Do I need to leave anything running?</summary>
+        <p>No. There's no daemon, no background process, no machine to keep awake. If your laptop is in a
+        bag, the work still moves.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <h2>Give it the goal. Close the laptop.</h2>
+    <p>Then read the pull request in the morning.</p>
+    <div class="hero__cta">
+      <a class="btn btn--solid btn--lg" href="#install">Connect your agent</a>
+      <a class="btn btn--ghost btn--lg" href="https://github.com/ravjot-sudo/ACA-forAllLLMS" rel="noopener">Read the source</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <span>ACA <span class="brand__dim">/forAllLLMs</span></span>
+    <nav aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/ravjot-sudo/ACA-forAllLLMS" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
