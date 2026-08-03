@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACA — Auto-Continue Agent for all LLMs</title>
-<meta name="description" content="Your agent hits the token limit and stops. ACA picks the work back up the moment the window resets — in the cloud, while your laptop is closed.">
-<meta property="og:title" content="ACA — Auto-Continue Agent for all LLMs">
+<title>ATA — Auto Task Continuation for all LLMs</title>
+<meta name="description" content="Your agent hits the token limit and stops. ATA picks the work back up the moment the window resets — in the cloud, while your laptop is closed.">
+<meta property="og:title" content="ATA — Auto Task Continuation for all LLMs">
 <meta property="og:description" content="Work that resumes itself when the token window resets. Runs in the cloud. Laptop closed.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#9856;</text></svg>">
@@ -17,9 +17,9 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav__inner">
-    <a class="brand" href="#top" aria-label="ACA home">
+    <a class="brand" href="#top" aria-label="ATA home">
       <span class="brand__mark" aria-hidden="true"></span>
-      <span class="brand__text">ACA<span class="brand__dim">/forAllLLMs</span></span>
+      <span class="brand__text">ATA<span class="brand__dim">/forAllLLMs</span></span>
     </a>
     <nav class="nav__links" aria-label="Primary">
       <a href="#how">How it works</a>
@@ -33,7 +33,7 @@
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5Z"/></svg>
       </button>
-      <a class="btn btn--ghost" href="https://github.com/ravjot-sudo/ACA-forAllLLMS" rel="noopener">GitHub</a>
+      <a class="btn btn--ghost" href="https://github.com/ravjot-sudo/ATA-forAllLLMS" rel="noopener">GitHub</a>
       <a class="btn btn--solid" href="#install">Connect</a>
     </div>
   </div>
@@ -46,21 +46,22 @@
   <div class="hero__grid" aria-hidden="true"></div>
   <div class="hero__canvas" id="hero3d" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow reveal">Runs in the cloud · laptop closed · resumes itself</p>
+    <p class="eyebrow reveal">Sign in once · runs 24/7 · laptop closed</p>
 
     <h1 class="hero__title">
       <span class="line"><span class="word">Your</span> <span class="word">agent</span> <span class="word">stops</span> <span class="word">at</span> <span class="word">the</span> <span class="word">limit.</span></span>
-      <span class="line line--accent"><span class="word">ACA</span> <span class="word">picks</span> <span class="word">it</span> <span class="word">back</span> <span class="word">up.</span></span>
+      <span class="line line--accent"><span class="word">ATA</span> <span class="word">picks</span> <span class="word">it</span> <span class="word">back</span> <span class="word">up.</span></span>
     </h1>
 
     <p class="hero__sub reveal">
       A long task dies the moment your token window runs out — and nothing moves until you sit
-      back down. ACA keeps the task in a state file, wakes on a schedule, and continues from
-      exactly where the last run died. No daemon. No machine left running.
+      back down. Sign in with the account you already pay for, hand ATA the task, and it keeps
+      going around the clock: it holds progress in a state file, wakes on a schedule, and
+      continues from exactly where the last run died. No daemon. No machine left running.
     </p>
 
     <div class="cmd reveal" data-copy>
-      <code id="installCmd">npx aca init --provider claude</code>
+      <code id="installCmd">npx ata init --provider claude</code>
       <button class="cmd__btn" type="button" data-copy-btn aria-label="Copy install command">
         <svg viewBox="0 0 24 24" class="i-copy" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
         <span data-copy-label>Copy</span>
@@ -85,7 +86,7 @@
   <div class="wrap">
     <div class="band__row">
       <div class="band__col reveal">
-        <span class="tag tag--bad">Without ACA</span>
+        <span class="tag tag--bad">Without ATA</span>
         <ol class="tl tl--bad">
           <li><b>02:14</b> Agent burns the last of the window mid-task.</li>
           <li><b>02:15</b> Run dies. Context gone. Branch half-finished.</li>
@@ -94,7 +95,7 @@
         </ol>
       </div>
       <div class="band__col reveal">
-        <span class="tag tag--good">With ACA</span>
+        <span class="tag tag--good">With ATA</span>
         <ol class="tl tl--good">
           <li><b>02:14</b> Agent burns the last of the window mid-task.</li>
           <li><b>02:15</b> Run dies — <i>state file already committed.</i></li>
@@ -104,7 +105,7 @@
       </div>
     </div>
     <p class="band__note reveal">
-      There is no rate-limit detection anywhere in ACA. A dead run <em>is</em> the retry —
+      There is no rate-limit detection anywhere in ATA. A dead run <em>is</em> the retry —
       the next scheduled wake reads the state file and carries on. Fewer moving parts, nothing to debug at 3am.
     </p>
   </div>
@@ -289,7 +290,7 @@
     <header class="sec__head reveal">
       <span class="kicker">For all LLMs</span>
       <h2>Any provider with a rolling window.</h2>
-      <p>ACA is a scheduler and a state file. It talks to whatever you already pay for.</p>
+      <p>ATA is a scheduler and a state file. It talks to whatever you already pay for.</p>
     </header>
 
     <div class="marquee reveal" aria-label="Supported providers">
@@ -325,20 +326,20 @@
 
       <div class="tabs__panel" data-panel="cli">
         <pre><code><span class="c"># 1 — scaffold the state file and routine config</span>
-npx aca init --provider claude
+npx ata init --provider claude
 
 <span class="c"># 2 — say what you actually want done</span>
 $EDITOR STATE.md
 
 <span class="c"># 3 — hand it the schedule</span>
-npx aca connect --every 1h</code></pre>
+npx ata connect --every 1h</code></pre>
         <p class="tabs__note">Writes <code>STATE.md</code> and <code>ROUTINE_PROMPT.md</code> into the repo, then registers the wake schedule. Nothing runs locally after this.</p>
       </div>
 
       <div class="tabs__panel" data-panel="tpl" hidden>
         <pre><code><span class="c"># fork the harness, keep your own history</span>
 gh repo create my-agent \
-  --template ravjot-sudo/ACA-forAllLLMS \
+  --template ravjot-sudo/ATA-forAllLLMS \
   --private --clone
 
 cd my-agent && $EDITOR STATE.md</code></pre>
@@ -347,11 +348,11 @@ cd my-agent && $EDITOR STATE.md</code></pre>
 
       <div class="tabs__panel" data-panel="man" hidden>
         <pre><code><span class="c"># copy two files into any existing repo</span>
-curl -O https://raw.githubusercontent.com/ravjot-sudo/ACA-forAllLLMS/main/STATE.md
-curl -O https://raw.githubusercontent.com/ravjot-sudo/ACA-forAllLLMS/main/ROUTINE_PROMPT.md
+curl -O https://raw.githubusercontent.com/ravjot-sudo/ATA-forAllLLMS/main/STATE.md
+curl -O https://raw.githubusercontent.com/ravjot-sudo/ATA-forAllLLMS/main/ROUTINE_PROMPT.md
 
 <span class="c"># then point any scheduler at ROUTINE_PROMPT.md</span></code></pre>
-        <p class="tabs__note">ACA is two markdown files and a cron entry. If you'd rather wire it yourself, this is the whole product.</p>
+        <p class="tabs__note">ATA is two markdown files and a cron entry. If you'd rather wire it yourself, this is the whole product.</p>
       </div>
     </div>
 
@@ -389,7 +390,7 @@ verification gate — run it before touching anything else.</code></pre>
         <p>No — and anyone telling you otherwise is selling something. Waking on a schedule costs
         <em>more</em> tokens than doing the same work in one sitting, because every wake re-reads context
         from cold. What you buy is wall-clock progress while you're asleep or away. If your constraint
-        is budget, ACA is the wrong tool. If your constraint is calendar time, it's the right one.</p>
+        is budget, ATA is the wrong tool. If your constraint is calendar time, it's the right one.</p>
       </details>
       <details class="reveal">
         <summary>What stops it going rogue overnight?</summary>
@@ -422,7 +423,7 @@ verification gate — run it before touching anything else.</code></pre>
     <p>Then read the pull request in the morning.</p>
     <div class="hero__cta">
       <a class="btn btn--solid btn--lg" href="#install">Connect your agent</a>
-      <a class="btn btn--ghost btn--lg" href="https://github.com/ravjot-sudo/ACA-forAllLLMS" rel="noopener">Read the source</a>
+      <a class="btn btn--ghost btn--lg" href="https://github.com/ravjot-sudo/ATA-forAllLLMS" rel="noopener">Read the source</a>
     </div>
   </div>
 </section>
@@ -431,12 +432,12 @@ verification gate — run it before touching anything else.</code></pre>
 
 <footer class="foot">
   <div class="wrap foot__inner">
-    <span>ACA <span class="brand__dim">/forAllLLMs</span></span>
+    <span>ATA <span class="brand__dim">/forAllLLMs</span></span>
     <nav aria-label="Footer">
       <a href="#how">How it works</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/ravjot-sudo/ACA-forAllLLMS" rel="noopener">GitHub</a>
+      <a href="https://github.com/ravjot-sudo/ATA-forAllLLMS" rel="noopener">GitHub</a>
     </nav>
   </div>
 </footer>

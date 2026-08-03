@@ -1,15 +1,15 @@
-/* ACA — forAllLLMs. No dependencies. */
+/* ATA — forAllLLMs. No dependencies. */
 (() => {
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* theme ------------------------------------------------------------- */
   const root = document.documentElement;
-  const saved = localStorage.getItem('aca-theme');
+  const saved = localStorage.getItem('ata-theme');
   root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   document.getElementById('themeToggle')?.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('aca-theme', root.dataset.theme);
+    localStorage.setItem('ata-theme', root.dataset.theme);
   });
 
   /* hero word stagger -------------------------------------------------- */

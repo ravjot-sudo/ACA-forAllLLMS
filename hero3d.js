@@ -57,9 +57,9 @@ if (mount && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         uAlive:  { value: 1 },      // 1 running, 0 dead (quota gone)
         uTime:   { value: 0 },
         uAccent: { value: readAccent() },
-        uBase:   { value: new THREE.Color('#8a9299') },
-        uSize:   { value: 2.0 },
-        uDim:    { value: 0.34 }
+        uBase:   { value: new THREE.Color('#9fb0bd') },
+        uSize:   { value: 2.6 },
+        uDim:    { value: 0.72 }
       },
       vertexShader: /* glsl */`
         attribute float aProg;
@@ -126,7 +126,7 @@ if (mount && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      mat.uniforms.uSize.value = w < 700 ? 1.5 : 2.0;
+      mat.uniforms.uSize.value = w < 700 ? 2.0 : 2.6;
     };
     new ResizeObserver(resize).observe(mount);
     resize();

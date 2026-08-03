@@ -1,4 +1,4 @@
-/* ACA — forAllLLMs
+/* ATA — forAllLLMs
    Sober palette, typographic hierarchy, motion only where it explains something. */
 
 :root{
@@ -76,8 +76,8 @@ code{font-family:var(--mono);font-size:.9em}
 
 /* ── hero ──────────────────────────────────────────── */
 .hero{position:relative;padding:96px 0 88px;overflow:hidden}
-.hero__canvas{position:absolute;top:-56px;right:-6%;width:min(58vw,760px);height:min(76vh,700px);
-  pointer-events:none;opacity:.9;
+.hero__canvas{position:absolute;top:-70px;right:-4%;width:min(62vw,860px);height:min(84vh,780px);
+  pointer-events:none;opacity:1;
   mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);
   -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
 .hero__canvas canvas{width:100%!important;height:100%!important;display:block}

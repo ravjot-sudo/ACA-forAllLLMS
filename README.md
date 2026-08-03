@@ -1,6 +1,6 @@
-# ACA — forAllLLMs
+# ATA — forAllLLMs
 
-Landing page for **ACA (Auto-Continue Agent)** — an agent harness that keeps a long task
+Landing page for **ATA (Auto Task Continuation)** — an agent harness that keeps a long task
 moving across token-window resets, in the cloud, with no machine left running.
 
 ## What this repo is
