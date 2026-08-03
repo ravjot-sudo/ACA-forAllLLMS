@@ -60,6 +60,47 @@ code{font-family:var(--mono);font-size:.9em}
 /* everything real sits above the field */
 .nav,main,.foot{position:relative;z-index:1}
 
+/* ── liquid glass ──────────────────────────────────────
+   Translucent surface + blur + a specular highlight that tracks the
+   pointer. --mx/--my are written by main.js on hover; the 50%/0% resting
+   values keep it looking right before any pointer arrives.            */
+:root{
+  --glass-bg:color-mix(in srgb, #ffffff 6%, transparent);
+  --glass-brd:color-mix(in srgb, #ffffff 12%, transparent);
+  --glass-top:color-mix(in srgb, #ffffff 16%, transparent);
+  --glass-spec:color-mix(in srgb, #ffffff 13%, transparent);
+  --glass-shadow:0 14px 40px -18px rgba(0,0,0,.75);
+  --glass-blur:blur(18px) saturate(170%);
+}
+:root[data-theme="light"]{
+  --glass-bg:color-mix(in srgb, #ffffff 62%, transparent);
+  --glass-brd:color-mix(in srgb, #14171a 10%, transparent);
+  --glass-top:color-mix(in srgb, #ffffff 90%, transparent);
+  --glass-spec:color-mix(in srgb, #ffffff 85%, transparent);
+  --glass-shadow:0 14px 38px -20px rgba(20,23,26,.30);
+}
+
+.glass{position:relative;isolation:isolate;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-brd);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  box-shadow:inset 0 1px 0 0 var(--glass-top), var(--glass-shadow)}
+
+/* the wet highlight — follows the cursor across the surface */
+.glass::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),
+    var(--glass-spec), transparent 68%);
+  opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+.glass:hover::after{opacity:1}
+
+/* Without backdrop-filter the translucency just looks washed out, so fall
+   back to the solid panel the rest of the page already uses. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:var(--panel);border-color:var(--line)}
+  .glass::after{display:none}
+}
+
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
@@ -298,6 +339,51 @@ pre code{display:block;font-size:13.6px;line-height:1.85;color:var(--ink)}
   font-size:14px;color:var(--ink-3)}
 .foot nav{display:flex;gap:22px;flex-wrap:wrap}
 .foot nav a:hover{color:var(--ink)}
+
+/* ── glass applied ─────────────────────────────────────
+   Declared late so it wins over the flat panel fills above. Only
+   surfaces that sit over something worth refracting get it.          */
+.nav,.cmd,.tabs,.statefile,.note,.deck__toggle,.btn--ghost,.iconbtn,.flip__face{
+  background:var(--glass-bg);
+  border-color:var(--glass-brd);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur)}
+
+.cmd,.tabs,.statefile,.note,.deck__toggle,.btn--ghost,.iconbtn{
+  position:relative;isolation:isolate;
+  box-shadow:inset 0 1px 0 0 var(--glass-top), var(--glass-shadow)}
+
+.cmd::after,.tabs::after,.statefile::after,.note::after,
+.deck__toggle::after,.btn--ghost::after,.iconbtn::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:radial-gradient(200px circle at var(--mx,50%) var(--my,0%),
+    var(--glass-spec), transparent 68%);
+  opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+.cmd:hover::after,.tabs:hover::after,.statefile:hover::after,.note:hover::after,
+.deck__toggle:hover::after,.btn--ghost:hover::after,.iconbtn:hover::after{opacity:1}
+
+/* The nav is sticky over live content, so it blurs harder and keeps its
+   own hairline rather than a full glass edge. */
+.nav{background:color-mix(in srgb, var(--bg) 62%, transparent);
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border-color:transparent}
+.nav.is-stuck{border-bottom-color:var(--glass-brd);
+  box-shadow:inset 0 1px 0 0 var(--glass-top)}
+
+/* Card faces live inside a 3D transform — a negative-z pseudo element
+   would punch through the flip, so they get the surface without the
+   specular layer. */
+.flip__face{box-shadow:inset 0 1px 0 0 var(--glass-top), var(--glass-shadow)}
+.flip__back{background:var(--glass-bg)}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .nav,.cmd,.tabs,.statefile,.note,.deck__toggle,.btn--ghost,.iconbtn,.flip__face{
+    background:var(--panel);border-color:var(--line)}
+  .nav{background:var(--bg)}
+  .cmd::after,.tabs::after,.statefile::after,.note::after,
+  .deck__toggle::after,.btn--ghost::after,.iconbtn::after{display:none}
+}
 
 /* ── reveal ────────────────────────────────────────── */
 /* Single-class, so it must never be put on an element that owns its own

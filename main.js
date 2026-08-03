@@ -161,6 +161,33 @@
     }, { passive: true });
   })();
 
+  /* liquid glass: the specular highlight tracks the pointer ------------- */
+  (() => {
+    if (reduced) return;
+    if (matchMedia('(hover: none)').matches) return;
+    const SEL = '.cmd, .tabs, .statefile, .note, .deck__toggle, .btn--ghost, .iconbtn';
+    /* The queued flag must live outside `latest` — hanging it on the object
+       makes it a fresh `undefined` every move, so the guard never fires and
+       a frame is scheduled per raw event. */
+    let latest = null, queued = false;
+
+    addEventListener('pointermove', (e) => {
+      const el = e.target.closest?.(SEL);
+      if (!el) return;
+      latest = { el, x: e.clientX, y: e.clientY };
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        if (!latest) return;
+        const { el: t, x, y } = latest;
+        const r = t.getBoundingClientRect();
+        t.style.setProperty('--mx', `${(((x - r.left) / r.width) * 100).toFixed(1)}%`);
+        t.style.setProperty('--my', `${(((y - r.top) / r.height) * 100).toFixed(1)}%`);
+      });
+    }, { passive: true });
+  })();
+
   /* install tabs -------------------------------------------------------- */
   document.querySelectorAll('[data-tabs]').forEach(group => {
     const tabs = [...group.querySelectorAll('[data-tab]')];
