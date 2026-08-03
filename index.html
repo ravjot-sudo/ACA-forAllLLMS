@@ -325,6 +325,83 @@ body.is-loading{overflow:hidden}
       </div>
     </div>
 
+    <h3 class="models__sub reveal">Pick the one you already pay for.</h3>
+    <p class="models__lede reveal">Sign in on the provider's own site, then point ATA at it. Your credentials
+      stay with them — ATA reads a token from your machine and never sees the login itself.</p>
+
+    <ul class="providers reveal" id="providers">
+      <li><button class="prov" data-name="Claude" data-vendor="Anthropic" data-status="live"
+        data-url="https://console.anthropic.com" data-flag="claude"
+        data-note="The reference adapter. This is the one running in production today.">
+        <span class="prov__mark" aria-hidden="true">C</span>
+        <span class="prov__name">Claude</span><span class="prov__vendor">Anthropic</span>
+        <span class="prov__pill prov__pill--live">Live</span></button></li>
+
+      <li><button class="prov" data-name="GPT" data-vendor="OpenAI" data-status="stub"
+        data-url="https://platform.openai.com" data-flag="openai"
+        data-note="Adapter stub. The scheduler and state file are provider-neutral; the runner and auth still need wiring.">
+        <span class="prov__mark" aria-hidden="true">G</span>
+        <span class="prov__name">GPT</span><span class="prov__vendor">OpenAI</span>
+        <span class="prov__pill">Stub</span></button></li>
+
+      <li><button class="prov" data-name="Gemini" data-vendor="Google" data-status="stub"
+        data-url="https://aistudio.google.com" data-flag="gemini"
+        data-note="Adapter stub. The scheduler and state file are provider-neutral; the runner and auth still need wiring.">
+        <span class="prov__mark" aria-hidden="true">◆</span>
+        <span class="prov__name">Gemini</span><span class="prov__vendor">Google</span>
+        <span class="prov__pill">Stub</span></button></li>
+
+      <li><button class="prov" data-name="Mistral" data-vendor="Mistral AI" data-status="stub"
+        data-url="https://console.mistral.ai" data-flag="mistral"
+        data-note="Adapter stub. The scheduler and state file are provider-neutral; the runner and auth still need wiring.">
+        <span class="prov__mark" aria-hidden="true">M</span>
+        <span class="prov__name">Mistral</span><span class="prov__vendor">Mistral AI</span>
+        <span class="prov__pill">Stub</span></button></li>
+
+      <li><button class="prov" data-name="Grok" data-vendor="xAI" data-status="stub"
+        data-url="https://console.x.ai" data-flag="grok"
+        data-note="Adapter stub. The scheduler and state file are provider-neutral; the runner and auth still need wiring.">
+        <span class="prov__mark" aria-hidden="true">✕</span>
+        <span class="prov__name">Grok</span><span class="prov__vendor">xAI</span>
+        <span class="prov__pill">Stub</span></button></li>
+
+      <li><button class="prov" data-name="DeepSeek" data-vendor="DeepSeek" data-status="stub"
+        data-url="https://platform.deepseek.com" data-flag="deepseek"
+        data-note="Adapter stub. The scheduler and state file are provider-neutral; the runner and auth still need wiring.">
+        <span class="prov__mark" aria-hidden="true">D</span>
+        <span class="prov__name">DeepSeek</span><span class="prov__vendor">DeepSeek</span>
+        <span class="prov__pill">Stub</span></button></li>
+
+      <li><button class="prov" data-name="Command" data-vendor="Cohere" data-status="stub"
+        data-url="https://dashboard.cohere.com" data-flag="cohere"
+        data-note="Adapter stub. The scheduler and state file are provider-neutral; the runner and auth still need wiring.">
+        <span class="prov__mark" aria-hidden="true">◈</span>
+        <span class="prov__name">Command</span><span class="prov__vendor">Cohere</span>
+        <span class="prov__pill">Stub</span></button></li>
+    </ul>
+
+    <dialog class="cx" id="connect" aria-labelledby="cx-title">
+      <form method="dialog" class="cx__close-form">
+        <button class="cx__close" aria-label="Close">✕</button>
+      </form>
+      <p class="cx__eyebrow"><span id="cx-pill" class="prov__pill">Stub</span> <span id="cx-vendor"></span></p>
+      <h3 id="cx-title">Connect Claude</h3>
+      <p class="cx__note" id="cx-note"></p>
+
+      <ol class="cx__steps">
+        <li><span>1</span><div><b>Sign in with <i id="cx-name2">Claude</i></b>
+          <p>Opens the provider's own console in a new tab. ATA has no login page and never handles your password.</p>
+          <a class="btn btn--solid btn--sm" id="cx-link" href="#" target="_blank" rel="noopener noreferrer">Open console</a></div></li>
+        <li><span>2</span><div><b>Point ATA at it</b>
+          <p>From the repo you want worked on:</p>
+          <code class="cx__cmd" id="cx-cmd">npx ata init --provider claude</code></div></li>
+        <li><span>3</span><div><b>Set the goal, then close the laptop</b>
+          <p>Write what you want done into <code>STATE.md</code>. It wakes hourly and continues until the task is finished.</p></div></li>
+      </ol>
+
+      <p class="cx__foot" id="cx-foot"></p>
+    </dialog>
+
     <div class="note reveal">
       <strong>Status, stated plainly.</strong> The Claude adapter is the one running in production today.
       The rest are adapter stubs with the same interface — the scheduler, state file and PR flow are

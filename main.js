@@ -188,6 +188,50 @@
     }, { passive: true });
   })();
 
+  /* provider connect dialog --------------------------------------------- */
+  (() => {
+    const dlg = document.getElementById('connect');
+    const list = document.getElementById('providers');
+    if (!dlg || !list) return;
+
+    const set = (id, txt) => { const n = document.getElementById(id); if (n) n.textContent = txt; };
+
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('.prov');
+      if (!b) return;
+      const d = b.dataset;
+      const live = d.status === 'live';
+
+      set('cx-title', `Connect ${d.name}`);
+      set('cx-name2', d.name);
+      set('cx-vendor', d.vendor);
+      set('cx-note', d.note);
+      set('cx-cmd', `npx ata init --provider ${d.flag}`);
+
+      const pill = document.getElementById('cx-pill');
+      pill.textContent = live ? 'Live' : 'Stub';
+      pill.classList.toggle('prov__pill--live', live);
+
+      const link = document.getElementById('cx-link');
+      link.href = d.url;
+      link.textContent = `Open ${d.vendor} console`;
+
+      /* Say plainly which of these actually runs today. Shipping a connect
+         button that implies a working adapter would be a lie. */
+      set('cx-foot', live
+        ? 'ATA never receives your password. You sign in with the provider; ATA reads a token your machine already holds.'
+        : `The ${d.name} adapter is not finished — the command above will not run yet. Signing in is still useful: it is the same account ATA will use once the adapter lands.`);
+
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open', '');
+    });
+
+    /* click the backdrop to dismiss */
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  })();
+
   /* install tabs -------------------------------------------------------- */
   document.querySelectorAll('[data-tabs]').forEach(group => {
     const tabs = [...group.querySelectorAll('[data-tab]')];
