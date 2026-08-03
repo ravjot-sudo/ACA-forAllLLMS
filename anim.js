@@ -78,7 +78,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!field || reduced) return;
   if (matchMedia('(hover: none)').matches) return;   // no cursor to follow
 
-  const CELL = 68;                  // px — keeps the node count sane
+  const CELL = 46;                  // px — dense enough to read as a field, still ~500 nodes
   let cols = 0, rows = 0, cells = [];
 
   const build = () => {
@@ -119,14 +119,15 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     animate(cells, {
       scale: [
-        { to: [0, 1.25] },
+        { to: [0, 1] },
         { to: 0 }
       ],
+      /* a tight halo — at 1rem on a 3px dot the glow swallows the dot */
       boxShadow: [
-        { to: '0 0 1rem 0 currentColor' },
+        { to: '0 0 .35rem 0 currentColor' },
         { to: '0 0 0rem 0 currentColor' }
       ],
-      delay: stagger(38, { grid: [cols, rows], from: index })
+      delay: stagger(30, { grid: [cols, rows], from: index })
     });
   }, { passive: true });
 })();
