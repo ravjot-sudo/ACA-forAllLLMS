@@ -80,6 +80,7 @@
   document.querySelectorAll('[data-copy]').forEach(box => {
     const btn = box.querySelector('[data-copy-btn]');
     const label = box.querySelector('[data-copy-label]');
+    const status = box.querySelector('[data-copy-status]');
     const code = box.querySelector('code');
     if (!btn || !code) return;
     btn.addEventListener('click', async () => {
@@ -96,9 +97,12 @@
       }
       box.classList.add('is-copied');
       if (label) label.textContent = 'Copied';
+      /* the label change alone is silent to a screen reader */
+      if (status) status.textContent = 'Install command copied to clipboard';
       setTimeout(() => {
         box.classList.remove('is-copied');
         if (label) label.textContent = 'Copy';
+        if (status) status.textContent = '';
       }, 1800);
     });
   });

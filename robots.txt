@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ravjot-sudo.github.io/ATA-forAllLLMS/sitemap.xml

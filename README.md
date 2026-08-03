@@ -63,3 +63,7 @@ measures exactly `transform 0.5s cubic-bezier(0.77, 0, 0.175, 1)`.
 The page describes the Claude adapter, which is the one that runs today. Other
 providers are stubs against the same interface. The copy says so on the page —
 please keep it honest if you edit it.
+
+---
+
+MIT licensed — see [LICENSE](LICENSE).
