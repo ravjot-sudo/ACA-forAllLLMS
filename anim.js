@@ -102,32 +102,60 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let rt;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); }, { passive: true });
 
-  /* One ripple per cell entered, rate-limited. Without the throttle a fast
-     drag would restart a few hundred animations every frame. */
-  let lastIndex = -1, lastFire = 0;
-  const GAP = 220;
+  /* Continuous field, not discrete ripples.
+     Re-triggering a staggered animation on every cell change reads as
+     stepping, because each new ripple restarts the previous one mid-flight.
+     Instead the cursor is eased toward the pointer and every frame each dot
+     near it is scaled by a smoothstep falloff. Nothing restarts, so there is
+     nothing to stutter.
+
+     Cost stays flat: only the dots inside the radius are touched, ~60 of
+     them, rather than all ~500. */
+  const R = 165;                  // px of influence
+  const EASE = 0.16;              // cursor follow — lower is heavier
+  let px = 0, py = 0, tx = -9999, ty = -9999, seen = false;
+  let lit = new Set();
 
   addEventListener('pointermove', (e) => {
-    const col = Math.floor(e.clientX / CELL);
-    const row = Math.floor(e.clientY / CELL);
-    const index = row * cols + col;
-    const now = performance.now();
-    if (index === lastIndex || now - lastFire < GAP) return;
-    if (index < 0 || index >= cells.length) return;
-    lastIndex = index;
-    lastFire = now;
-
-    animate(cells, {
-      scale: [
-        { to: [0, 1] },
-        { to: 0 }
-      ],
-      /* a tight halo — at 1rem on a 3px dot the glow swallows the dot */
-      boxShadow: [
-        { to: '0 0 .35rem 0 currentColor' },
-        { to: '0 0 0rem 0 currentColor' }
-      ],
-      delay: stagger(30, { grid: [cols, rows], from: index })
-    });
+    tx = e.clientX; ty = e.clientY;
+    if (!seen) { px = tx; py = ty; seen = true; }   // don't fly in from 0,0
   }, { passive: true });
+
+  addEventListener('pointerleave', () => { tx = -9999; ty = -9999; }, { passive: true });
+
+  const frame = () => {
+    px += (tx - px) * EASE;
+    py += (ty - py) * EASE;
+
+    const c0 = Math.max(0, Math.floor((px - R) / CELL));
+    const c1 = Math.min(cols - 1, Math.floor((px + R) / CELL));
+    const r0 = Math.max(0, Math.floor((py - R) / CELL));
+    const r1 = Math.min(rows - 1, Math.floor((py + R) / CELL));
+
+    const next = new Set();
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) {
+        const i = r * cols + c;
+        const el = cells[i];
+        if (!el) continue;
+        const dx = (c + 0.5) * CELL - px;
+        const dy = (r + 0.5) * CELL - py;
+        const d = Math.hypot(dx, dy);
+        if (d >= R) continue;
+        const t = 1 - d / R;
+        const s = t * t * (3 - 2 * t);            // smoothstep, so the rim reaches 0
+        el.style.transform = `scale(${(s * 2.4).toFixed(3)})`;
+        el.style.opacity = s.toFixed(3);
+        next.add(i);
+      }
+    }
+    /* dots that fell out of range were already near zero at the rim */
+    for (const i of lit) {
+      if (!next.has(i)) { cells[i].style.transform = 'scale(0)'; cells[i].style.opacity = '0'; }
+    }
+    lit = next;
+
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 })();
