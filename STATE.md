@@ -37,11 +37,11 @@ run_count: 0
 state: NOT_STARTED
 
 ## TASKS
-- [ ] T1 — Add `robots.txt` (allow all, point at the sitemap) and `sitemap.xml` listing the single page at https://ravjot-sudo.github.io/ATA-forAllLLMS/. Verify: both files exist at repo root and `python3 -c "import xml.dom.minidom,sys;xml.dom.minidom.parse('sitemap.xml')"` exits 0.
-- [ ] T2 — Add `404.html` that reuses styles.css, shows a short "page not found" message in the existing visual language, and links back to `/ATA-forAllLLMS/`. Do not invent new CSS classes that don't already exist in styles.css. Verify: file exists and every class it uses appears in styles.css.
-- [ ] T3 — Add `og.svg`, a 1200x630 social card using only the existing palette values from `:root` in styles.css (background #08090a, ink #f2f4f5, accent #d8613c) with the wordmark "ATA / forAllLLMs" and the line "Your agent stops at the limit. ATA picks it back up." Reference it from index.html with `og:image` and `twitter:card` meta tags. Verify: the SVG parses as XML and index.html contains both meta tags.
-- [ ] T4 — Make the copy-button feedback announce to screen readers: give the status text in the hero command box an `aria-live="polite"` region so "Copied" is spoken. Change main.js only where needed; do not alter the copy logic itself. Verify: `aria-live` appears in index.html and main.js still updates the same element.
-- [ ] T5 — Add an MIT `LICENSE` file (year 2026, author ravjot-sudo) and a one-line link to it at the bottom of README.md. Verify: LICENSE exists and README links it.
+- [ ] T1 — PROOF-OF-LIFE. Change nothing except this file. Append one line to DONE LOG reading `PROOF | <utc timestamp> | push works`, then commit and push. This exists to prove the push path works before any real work is attempted. If the push fails, write the exact git error into BLOCKERS and stop.
+- [ ] T2 — Add `<meta name="description">` to `404.html` (it has none) matching the tone of the one in index.html, and add `<html lang="en">` verification — confirm 404.html already has it. Verify: `grep -c 'name="description"' 404.html` returns 1.
+- [ ] T3 — The install tab labelled "CLI" tells people to run `npx ata init`, but no `ata` package is published, so that command fails for every visitor. Add a short, honest note directly under that tab's code block saying the CLI is not published yet and pointing at the "Template repo" tab as the working path. Match the existing `.tabs__note` styling — do not add new CSS. Verify: index.html contains the note inside the `data-panel="cli"` block.
+- [ ] T4 — Add `<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>` to the head of index.html, since both three.js and anime.js load from there. Verify: `grep -c preconnect index.html` returns 1.
+- [ ] T5 — In README.md, add a short "Deployed at" line near the top linking https://ravjot-sudo.github.io/ATA-forAllLLMS/. Verify: README contains that URL.
 
 ## DONE LOG
 
@@ -49,4 +49,10 @@ state: NOT_STARTED
 none
 
 ## NOTES FOR NEXT RUN
-Nothing yet — no run has completed. Start at T1.
+No run has ever landed a commit. A run was fired on 2026-08-02 at 23:55 UTC and
+the remote was polled for nine minutes: no commit, no PR, nothing. The cause is
+unknown from outside — it may be that the cloud session cannot push at all.
+
+That is why T1 is a proof-of-life task that touches nothing but DONE LOG. Do it
+first and do not skip it. If the push fails, the exact git error in BLOCKERS is
+the single most useful thing you can leave behind.
