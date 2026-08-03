@@ -12,11 +12,28 @@
     localStorage.setItem('ata-theme', root.dataset.theme);
   });
 
+  /* The opening grid covers the page, so nothing on-screen should animate
+     until it lifts — otherwise the headline rises behind the veil and the
+     entrance is spent before anyone sees it. anim.js fires 'ata:ready'. */
+  const whenReady = (fn) => {
+    if (!document.getElementById('preload')) { fn(); return; }
+    let fired = false;
+    const go = () => { if (fired) return; fired = true; fn(); };
+    addEventListener('ata:ready', go, { once: true });
+    /* If anim.js never loads (CDN blocked, module error) the event never
+       arrives and the page would sit blank. Release it regardless. */
+    setTimeout(() => {
+      const veil = document.getElementById('preload');
+      if (veil) { veil.classList.add('is-gone'); document.body.classList.remove('is-loading'); }
+      go();
+    }, 5000);
+  };
+
   /* hero word stagger -------------------------------------------------- */
   document.querySelectorAll('.hero__title .word').forEach((w, i) => {
     w.style.setProperty('--i', i);
   });
-  requestAnimationFrame(() => document.body.classList.add('is-ready'));
+  whenReady(() => requestAnimationFrame(() => document.body.classList.add('is-ready')));
 
   /* sticky nav border -------------------------------------------------- */
   const nav = document.getElementById('nav');
@@ -29,14 +46,16 @@
   if (reduced || !('IntersectionObserver' in window)) {
     items.forEach(el => el.classList.add('in'));
   } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e, n) => {
-        if (!e.isIntersecting) return;
-        setTimeout(() => e.target.classList.add('in'), n * 70);
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
-    items.forEach(el => io.observe(el));
+    whenReady(() => {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, n) => {
+          if (!e.isIntersecting) return;
+          setTimeout(() => e.target.classList.add('in'), n * 70);
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
+      items.forEach(el => io.observe(el));
+    });
   }
 
   /* count-up ----------------------------------------------------------- */

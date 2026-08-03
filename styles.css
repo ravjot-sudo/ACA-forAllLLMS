@@ -36,6 +36,28 @@ code{font-family:var(--mono);font-size:.9em}
 .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:24px}
 .wrap--narrow{max-width:760px}
 
+/* ── opening sequence + cursor field ───────────────────
+   One square style shared by both grids. anime.js drives scale and
+   box-shadow; CSS only owns the resting look.                        */
+.square{display:block;width:100%;aspect-ratio:1;border-radius:3px;
+  background:currentColor;transform:scale(0);will-change:transform}
+
+#preload{transition:opacity .6s var(--ease),visibility .6s}
+#preload.is-gone{opacity:0;visibility:hidden;pointer-events:none}
+.preload__grid{display:grid;grid-template-columns:repeat(11,14px);gap:9px;
+  color:var(--accent);justify-content:center}
+.preload__word{margin-top:34px;text-align:center;font-family:var(--mono);
+  font-size:13px;letter-spacing:.06em;color:var(--ink);font-weight:600}
+.preload__word span{color:var(--ink-3);font-weight:400}
+
+#field{position:fixed;inset:0;z-index:0;pointer-events:none;
+  display:grid;grid-template-columns:repeat(var(--cols,20),1fr);
+  grid-auto-rows:1fr;gap:0;padding:22px;
+  color:var(--accent);opacity:.55}
+#field .square{width:9px;height:9px;aspect-ratio:auto;justify-self:center;align-self:center}
+/* everything real sits above the field */
+.nav,main,.foot{position:relative;z-index:1}
+
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:16px;top:16px;z-index:99;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:8px}
 
@@ -309,7 +331,8 @@ pre code{display:block;font-size:13.6px;line-height:1.85;color:var(--ink)}
   .sec,.band{padding:66px 0}
   .steps{grid-template-columns:1fr}
   .cards[data-state="fanned"]{grid-template-columns:1fr}
-  .hero__canvas{width:120%;right:-30%;top:-30px;height:46vh;opacity:.55}
+  /* keep the ribbon clear of the headline on small screens */
+  .hero__canvas{width:min(115vw,600px);right:-38%;top:-50px;height:38vh;opacity:.4}
   .deck{display:none}
   .stats{gap:30px}
   .stats dd{font-size:2rem}
@@ -329,6 +352,8 @@ pre code{display:block;font-size:13.6px;line-height:1.85;color:var(--ink)}
   /* source component drops to a flat 200ms ease here; match that */
   .flip{transition:transform .2s ease!important;transition-delay:0ms!important}
   .hero__canvas{display:none}
+  #preload{display:none}
+  #field{display:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important}
   .word{transform:none;opacity:1}

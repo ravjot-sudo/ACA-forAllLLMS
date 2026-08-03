@@ -10,8 +10,21 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#9856;</text></svg>">
 <link rel="stylesheet" href="styles.css">
+<style>
+/* inline so the veil covers on the first paint, before styles.css lands */
+#preload{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#08090a}
+html[data-theme="light"] #preload{background:#fbfbfa}
+body.is-loading{overflow:hidden}
+</style>
 </head>
-<body>
+<body class="is-loading">
+
+<div id="preload" role="status" aria-label="Loading">
+  <div class="preload__grid" aria-hidden="true"></div>
+  <p class="preload__word">ATA<span>/forAllLLMs</span></p>
+</div>
+
+<div id="field" aria-hidden="true"></div>
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -444,5 +457,6 @@ verification gate — run it before touching anything else.</code></pre>
 
 <script src="main.js"></script>
 <script type="module" src="hero3d.js"></script>
+<script type="module" src="anim.js"></script>
 </body>
 </html>

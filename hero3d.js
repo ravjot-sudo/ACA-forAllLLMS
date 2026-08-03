@@ -57,9 +57,12 @@ if (mount && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         uAlive:  { value: 1 },      // 1 running, 0 dead (quota gone)
         uTime:   { value: 0 },
         uAccent: { value: readAccent() },
-        uBase:   { value: new THREE.Color('#9fb0bd') },
-        uSize:   { value: 2.6 },
-        uDim:    { value: 0.72 }
+        /* Additive blending accumulates: too much per-point alpha and 2600
+           overlapping sprites saturate into a solid white blob instead of a
+           ribbon. Keep each point faint and let density do the work. */
+        uBase:   { value: new THREE.Color('#7d8b96') },
+        uSize:   { value: 1.9 },
+        uDim:    { value: 0.30 }
       },
       vertexShader: /* glsl */`
         attribute float aProg;
@@ -126,7 +129,7 @@ if (mount && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      mat.uniforms.uSize.value = w < 700 ? 2.0 : 2.6;
+      mat.uniforms.uSize.value = w < 700 ? 1.4 : 1.9;
     };
     new ResizeObserver(resize).observe(mount);
     resize();
