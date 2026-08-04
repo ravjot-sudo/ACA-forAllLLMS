@@ -86,6 +86,116 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(finish, MAX_MS);      // never hold the page hostage to a slow asset
 })();
 
+/* ── 1b. hero ring, made of particles ──────────────────────────────
+   Was a three.js point cloud. Rebuilt as DOM particles for two reasons:
+   it now speaks the same dot language as the cursor field, and additive
+   WebGL sprites on overlapping coils kept summing to a white smear no
+   amount of dimming fixed.
+
+   anime.js owns the behaviour — the run travelling the ring, dying when
+   the window empties, then resuming from exactly where it died. The
+   per-frame 3D projection is plain math, same as the cursor field. */
+(() => {
+  const mount = document.getElementById('hero3d');
+  if (!mount || reduced) return;
+
+  const N = 190;                 // particles
+  const TURNS = 3;               // coils, so it reads as depth not a circle
+  const FOV = 3.0;
+
+  const dots = [];
+  const base = [];
+  const frag = document.createDocumentFragment();
+
+  for (let i = 0; i < N; i++) {
+    const t = i / N;
+    const a = t * Math.PI * 2 * TURNS;
+    const wob = 0.10 * Math.sin(a * 2.7) + 0.05 * Math.cos(a * 5.1);
+    const r = 1 + wob;
+    base.push({
+      t,
+      x: Math.cos(a) * r,
+      y: Math.sin(a) * r * 0.42 + Math.sin(t * Math.PI * 2) * 0.30,
+      z: Math.sin(a) * r * 0.55
+    });
+    const el = document.createElement('i');
+    el.className = 'particle';
+    frag.appendChild(el);
+    dots.push(el);
+  }
+  mount.appendChild(frag);
+
+  /* the run: head advances, dies when the window empties, resumes from
+     the same place. anime drives it so the timing lives in one object. */
+  const run = { head: 0, alive: 1 };
+  createTimeline({ loop: true })
+    .add(run, { head: 0.42, duration: 5200, ease: 'linear' }, 0)
+    .add(run, { alive: 0, duration: 420, ease: 'out(2)' }, '<-=120')
+    .add(run, { alive: 0, duration: 1100, ease: 'linear' })          // the dry window
+    .add(run, { alive: 1, duration: 520, ease: 'out(2)' })
+    .add(run, { head: 1, duration: 5200, ease: 'linear' })
+    .add(run, { alive: 0, duration: 420, ease: 'out(2)' }, '<-=120')
+    .add(run, { alive: 0, duration: 1100, ease: 'linear' })
+    .add(run, { alive: 1, head: 0, duration: 520, ease: 'out(2)' });
+
+  let yaw = 0, w = 0, h = 0;
+  const measure = () => {
+    w = mount.clientWidth; h = mount.clientHeight;
+    if (w) project();          // reposition immediately on resize, don't wait for a frame
+  };
+  new ResizeObserver(measure).observe(mount);
+
+  let onScreenNow = true;
+  new IntersectionObserver(([e]) => { onScreenNow = e.isIntersecting; }, { threshold: 0.02 })
+    .observe(mount);
+
+  const project = () => {
+    if (!w) return;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const R = Math.min(w, h) * 0.36;
+    const ox = w / 2, oy = h / 2;
+
+    for (let i = 0; i < N; i++) {
+      const p = base[i];
+      const x = p.x * cy - p.z * sy;
+      const z = p.x * sy + p.z * cy;
+      const persp = FOV / (FOV - z);
+      const sx = ox + x * R * persp;
+      const sy2 = oy + p.y * R * persp;
+
+      /* distance behind the head, wrapped — this is the comet tail */
+      let d = run.head - p.t;
+      d -= Math.floor(d);
+      const tail = d < 0.17 ? 1 - d / 0.17 : 0;
+      const glow = tail * tail * run.alive;
+
+      const depth = (persp - 0.72) / 0.9;
+      const scale = (0.55 + depth * 0.5) * (1 + glow * 1.9);
+      dots[i].style.transform =
+        `translate3d(${sx.toFixed(1)}px, ${sy2.toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
+      dots[i].style.opacity = utils.clamp(0.12 + depth * 0.26 + glow * 0.8, 0, 1).toFixed(3);
+      dots[i].style.backgroundColor = glow > 0.06 ? 'var(--accent)' : '';
+    }
+  };
+
+  /* Place them once, synchronously. The particles start at opacity 0 in CSS
+     because an unpositioned particle sits at the mount's top-left — without
+     this first pass, loading in a background tab (where rAF is throttled and
+     the loop below early-returns) shows all 190 stacked in the corner. */
+  measure();
+
+  let last = performance.now();
+  const frame = (now) => {
+    requestAnimationFrame(frame);
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (!onScreenNow || document.hidden || !w) return;
+    yaw += dt * 0.34;
+    project();
+  };
+  requestAnimationFrame(frame);
+})();
+
 /* ── 2. stat counters ──────────────────────────────────────────────
    anime drives the number and rounds it through a modifier, so there is
    no hand-rolled easing loop to keep in sync with the rest of the page. */

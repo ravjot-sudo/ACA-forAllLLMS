@@ -149,9 +149,13 @@ code{font-family:var(--mono);font-size:.9em}
 .hero{position:relative;padding:96px 0 88px;overflow:hidden}
 .hero__canvas{position:absolute;top:-70px;right:-4%;width:min(62vw,860px);height:min(84vh,780px);
   pointer-events:none;opacity:1;
-  mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);
-  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
-.hero__canvas canvas{width:100%!important;height:100%!important;display:block}
+  mask-image:radial-gradient(closest-side,#000 60%,transparent 100%);
+  -webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent 100%)}
+/* particles are positioned from the top-left and moved wholly by transform,
+   so the per-frame write stays on the compositor */
+.hero__canvas .particle{position:absolute;top:0;left:0;width:4px;height:4px;
+  margin:-2px 0 0 -2px;border-radius:50%;background:var(--ink-2);
+  opacity:0;will-change:transform,opacity}
 .hero .wrap{position:relative;z-index:1}
 .hero__grid{position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
