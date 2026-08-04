@@ -58,23 +58,8 @@
     });
   }
 
-  /* count-up ----------------------------------------------------------- */
-  document.querySelectorAll('[data-count]').forEach(el => {
-    const target = Number(el.dataset.count);
-    if (reduced || !Number.isFinite(target)) { el.textContent = String(target); return; }
-    const io = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now(), dur = 900;
-      const tick = (now) => {
-        const p = Math.min((now - t0) / dur, 1);
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-    io.observe(el);
-  });
+  /* count-up now lives in anim.js, driven by anime's modifier. The final
+     value is already in the HTML, so a blocked CDN just shows it static. */
 
   /* copy install command ----------------------------------------------- */
   document.querySelectorAll('[data-copy]').forEach(box => {

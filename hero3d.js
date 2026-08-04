@@ -51,7 +51,12 @@ if (mount && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const mat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      /* Normal, not additive. With 2600 sprites on overlapping coils additive
+         blending sums every overlap toward white, which turned the ribbon into
+         one blown-out smear across the hero. Normal blending keeps a dot a dot
+         no matter how many sit behind it; the head still reads hot because the
+         glow term drives colour, not accumulated alpha. */
+      blending: THREE.NormalBlending,
       uniforms: {
         uHead:   { value: 0 },      // where the current run has reached, 0..1
         uAlive:  { value: 1 },      // 1 running, 0 dead (quota gone)
@@ -61,8 +66,8 @@ if (mount && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
            overlapping sprites saturate into a solid white blob instead of a
            ribbon. Keep each point faint and let density do the work. */
         uBase:   { value: new THREE.Color('#7d8b96') },
-        uSize:   { value: 1.9 },
-        uDim:    { value: 0.30 }
+        uSize:   { value: 1.7 },
+        uDim:    { value: 0.42 }
       },
       vertexShader: /* glsl */`
         attribute float aProg;
@@ -129,7 +134,7 @@ if (mount && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      mat.uniforms.uSize.value = w < 700 ? 1.4 : 1.9;
+      mat.uniforms.uSize.value = w < 700 ? 1.3 : 1.7;
     };
     new ResizeObserver(resize).observe(mount);
     resize();
